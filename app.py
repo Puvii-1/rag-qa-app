@@ -11,7 +11,7 @@ from rag_pipeline import (
 
 st.set_page_config(page_title="DocChat — RAG Q&A", page_icon="📄", layout="wide")
 st.title(" DocChat — Ask Questions About Your PDF")
-st.caption("Powered by LangChain · ChromaDB · OpenAI · HuggingFace Embeddings")
+st.caption("Powered by LangChain · ChromaDB · Gemini 2.5 Flash · HuggingFace Embeddings")
 
 if "qa_chain"     not in st.session_state: st.session_state.qa_chain     = None
 if "chat_history" not in st.session_state: st.session_state.chat_history = []
@@ -34,7 +34,7 @@ with st.sidebar:
                 st.session_state.qa_chain = build_qa_chain(vectordb)
                 st.session_state.doc_name = uploaded.name
                 st.session_state.chat_history = []
-            st.success(f"✅ Indexed {len(chunks)} chunks from **{uploaded.name}**")
+            st.success(f" Indexed {len(chunks)} chunks from **{uploaded.name}**")
 
     st.divider()
     st.header("2. Or load existing index")
