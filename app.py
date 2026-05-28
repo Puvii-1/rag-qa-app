@@ -28,12 +28,13 @@ with st.sidebar:
 
         if st.button(" Index document", use_container_width=True):
             with st.spinner("Splitting and embedding… (takes ~30s first time)"):
-                chunks   = load_and_split(tmp_path)
-                vectordb = build_vectorstore(chunks)
+                st.session_state.qa_chain = None
+                chunks = load_and_split(tmp_path)
+                vectordb, collection = build_vectorstore(chunks)
                 st.session_state.qa_chain = build_qa_chain(vectordb)
                 st.session_state.doc_name = uploaded.name
                 st.session_state.chat_history = []
-            st.success(f" Indexed {len(chunks)} chunks from **{uploaded.name}**")
+            st.success(f"✅ Indexed {len(chunks)} chunks from **{uploaded.name}**")
 
     st.divider()
     st.header("2. Or load existing index")

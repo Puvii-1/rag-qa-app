@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+import streamlit as st
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -30,18 +31,26 @@ def load_and_split(pdf_path: str) -> list:
 
 
 def build_vectorstore(chunks: list, collection_name: str = "my_docs") -> Chroma:
+    import gc
+    gc.collect()
+
     embeddings = HuggingFaceEmbeddings(
         model_name    = EMBED_MODEL,
         model_kwargs  = {"device": "cpu"},
         encode_kwargs = {"normalize_embeddings": True},
     )
+
+    # Use a unique collection name each time instead of deleting
+    import time
+    unique_collection = f"docs_{int(time.time())}"
+
     vectordb = Chroma.from_documents(
         documents         = chunks,
         embedding         = embeddings,
         persist_directory = CHROMA_DIR,
-        collection_name   = collection_name,
+        collection_name   = unique_collection,
     )
-    return vectordb
+    return vectordb, unique_collection
 
 
 def load_vectorstore(collection_name: str = "my_docs") -> Chroma:
